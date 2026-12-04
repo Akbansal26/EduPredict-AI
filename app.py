@@ -758,39 +758,64 @@ if page == "Overview":
 # -------------------------------------------------
 
 
+
 elif page == "Predict Risk":
 
-    st.title("🎯 AI Student Risk Prediction")
+    st.title("🎯 AI Student Risk Assessment")
     st.caption(
-        "Advanced academic intelligence | Student performance "
-        "forecasting | Machine learning risk assessment"
+        "Intelligent academic forecasting | Risk classification | Performance prediction"
     )
+
+    # =================================================
+    # PREDICTION PAGE STYLING
+    # =================================================
 
     st.markdown("""
     <style>
-    .prediction-card {
-        background: linear-gradient(135deg,#192D49,#101C30);
-        border: 1px solid #34516F;
-        border-radius: 16px;
-        padding: 22px;
-        margin-bottom: 12px;
+    .pr-hero {
+        background: linear-gradient(115deg, #172D4B, #10243B, #123044);
+        border: 1px solid #315477;
+        border-radius: 18px;
+        padding: 24px;
+        margin: 10px 0 22px 0;
     }
-    .prediction-label {
-        color: #A9BCD5;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: .5px;
-    }
-    .prediction-value {
+    .pr-hero-title {
         color: #F8FAFC;
-        font-size: 25px;
+        font-size: 23px;
         font-weight: 800;
+        margin-bottom: 7px;
+    }
+    .pr-hero-sub {
+        color: #A9BCD5;
+        font-size: 14px;
+    }
+    .pr-result {
+        background: linear-gradient(120deg, #172D49, #101C30);
+        border: 1px solid #34516F;
+        border-radius: 18px;
+        padding: 25px;
+        margin: 12px 0 20px 0;
+    }
+    .pr-result-label {
+        color: #A9BCD5;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+    }
+    .pr-result-value {
+        font-size: 32px;
+        font-weight: 900;
         margin-top: 8px;
     }
-    .prediction-subtitle {
+    .pr-result-meta {
         color: #94A3B8;
         font-size: 13px;
-        margin-top: 5px;
+        margin-top: 9px;
+    }
+    .pr-section-note {
+        color: #94A3B8;
+        font-size: 13px;
+        margin-bottom: 14px;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -798,120 +823,241 @@ elif page == "Predict Risk":
     features = metadata["classification_features"]
 
     # =================================================
-    # STUDENT INPUT FORM
+    # HERO
     # =================================================
 
-    st.markdown("## 👨‍🎓 Student Information")
-    st.write(
-        "Enter the student's academic and personal details "
-        "to generate an AI-based risk assessment."
-    )
+    st.markdown("""
+    <div class="pr-hero">
+        <div class="pr-hero-title">
+            ✨ Student Intelligence & Risk Prediction
+        </div>
+        <div class="pr-hero-sub">
+            Enter student information to generate an AI-powered
+            academic risk assessment and estimated final marks.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # =================================================
+    # FEATURE GROUPING
+    # =================================================
+
+    def categorize_feature(feature):
+
+        name = feature.lower()
+
+        family_keywords = [
+            "medu", "fedu", "famsize", "pstatus",
+            "guardian", "famrel", "schoolsup",
+            "famsup", "paid", "activities"
+        ]
+
+        lifestyle_keywords = [
+            "studytime", "traveltime", "absences",
+            "attendance", "sleep", "study_hours",
+            "goout", "dalc", "walc", "health",
+            "freetime"
+        ]
+
+        academic_keywords = [
+            "g1", "g2", "failures", "school",
+            "course", "reason", "higher",
+            "internet", "nursery"
+        ]
+
+        personal_keywords = [
+            "age", "sex", "address", "romantic"
+        ]
+
+        if any(word in name for word in family_keywords):
+            return "Family & Support"
+
+        if any(word in name for word in lifestyle_keywords):
+            return "Lifestyle & Attendance"
+
+        if any(word in name for word in academic_keywords):
+            return "Academic Background"
+
+        if any(word in name for word in personal_keywords):
+            return "Personal Information"
+
+        return "Other Information"
+
+    group_order = [
+        "Academic Background",
+        "Personal Information",
+        "Family & Support",
+        "Lifestyle & Attendance",
+        "Other Information"
+    ]
+
+    grouped_features = {
+        group: [] for group in group_order
+    }
+
+    for feature in features:
+        grouped_features[
+            categorize_feature(feature)
+        ].append(feature)
+
+    group_icons = {
+        "Academic Background": "📚",
+        "Personal Information": "👤",
+        "Family & Support": "🏠",
+        "Lifestyle & Attendance": "🕒",
+        "Other Information": "⚙️"
+    }
+
+    # =================================================
+    # INPUT FORM
+    # =================================================
+
+    st.markdown("### 👨‍🎓 Student Profile")
 
     with st.form("student_prediction_form"):
 
-        st.markdown("### Student Identity")
+        st.markdown("#### Student Identification")
+        st.caption(
+            "Enter the student's identity before generating the assessment."
+        )
 
-        col1, col2 = st.columns(2)
+        identity_col1, identity_col2 = st.columns(2)
 
-        with col1:
+        with identity_col1:
             student_name = st.text_input(
                 "Student Name",
-                "New Student"
+                value="New Student",
+                placeholder="Enter student name"
             )
 
-        with col2:
+        with identity_col2:
             student_id = st.text_input(
                 "Student ID",
-                "NEW001"
+                value="NEW001",
+                placeholder="Enter student ID"
             )
 
         st.divider()
 
-        st.markdown("### 📚 Academic and Personal Details")
-
+        st.markdown("### 🧾 Academic & Personal Information")
         st.caption(
-            "Values are initialized using dataset statistics. "
-            "Adjust them according to the student."
+            "Default values are initialized using dataset statistics. "
+            "Adjust them to represent the student being assessed."
         )
 
         input_values = {}
-        columns = st.columns(2)
 
-        for index, feature in enumerate(features):
+        # Feature groups are displayed in tabs.
+        tabs = st.tabs([
+            f"{group_icons[group]} {group}"
+            for group in group_order
+        ])
 
-            with columns[index % 2]:
+        for tab, group in zip(tabs, group_order):
 
-                series = get_feature_defaults(feature)
+            with tab:
 
-                if series.empty:
-                    st.warning(
-                        f"No dataset values found for {feature}."
-                    )
-                    input_values[feature] = 0
+                group_features = grouped_features[group]
+
+                if not group_features:
+                    st.info("No features assigned to this category.")
                     continue
 
-                if (
-                    pd.api.types.is_numeric_dtype(series)
-                    and not pd.api.types.is_bool_dtype(series)
-                ):
+                st.markdown(
+                    f"**{group_icons[group]} {group}**"
+                )
 
-                    median = float(series.median())
-                    minimum = float(series.min())
-                    maximum = float(series.max())
+                st.markdown(
+                    '<div class="pr-section-note">'
+                    'Complete the available fields below.'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
 
-                    if minimum == maximum:
+                columns = st.columns(2)
 
-                        input_values[feature] = median
+                for index, feature in enumerate(group_features):
 
-                        st.number_input(
-                            feature,
-                            value=median,
-                            disabled=True,
-                            key=f"input_{feature}"
-                        )
+                    with columns[index % 2]:
 
-                    elif pd.api.types.is_integer_dtype(series):
+                        series = get_feature_defaults(feature)
+                        label = feature.replace("_", " ").title()
 
-                        input_values[feature] = st.number_input(
-                            feature,
-                            min_value=int(minimum),
-                            max_value=int(maximum),
-                            value=int(round(median)),
-                            step=1,
-                            key=f"input_{feature}"
-                        )
+                        if series.empty:
+                            st.warning(
+                                f"No dataset values found for {label}."
+                            )
+                            input_values[feature] = 0
+                            continue
 
-                    else:
+                        if (
+                            pd.api.types.is_numeric_dtype(series)
+                            and not pd.api.types.is_bool_dtype(series)
+                        ):
 
-                        input_values[feature] = st.number_input(
-                            feature,
-                            min_value=minimum,
-                            max_value=maximum,
-                            value=median,
-                            step=0.1,
-                            key=f"input_{feature}"
-                        )
+                            median = float(series.median())
+                            minimum = float(series.min())
+                            maximum = float(series.max())
 
-                else:
+                            if minimum == maximum:
 
-                    choices = sorted(
-                        series.astype(str).unique().tolist()
-                    )
+                                input_values[feature] = median
 
-                    if not choices:
-                        input_values[feature] = ""
+                                st.number_input(
+                                    label,
+                                    value=median,
+                                    disabled=True,
+                                    key=f"input_{feature}"
+                                )
 
-                    else:
-                        input_values[feature] = st.selectbox(
-                            feature,
-                            choices,
-                            key=f"input_{feature}"
-                        )
+                            elif pd.api.types.is_integer_dtype(series):
+
+                                input_values[feature] = st.number_input(
+                                    label,
+                                    min_value=int(minimum),
+                                    max_value=int(maximum),
+                                    value=int(round(median)),
+                                    step=1,
+                                    key=f"input_{feature}"
+                                )
+
+                            else:
+
+                                input_values[feature] = st.number_input(
+                                    label,
+                                    min_value=minimum,
+                                    max_value=maximum,
+                                    value=median,
+                                    step=0.1,
+                                    key=f"input_{feature}"
+                                )
+
+                        else:
+
+                            choices = sorted(
+                                series.dropna().astype(str).unique().tolist()
+                            )
+
+                            if not choices:
+                                input_values[feature] = ""
+                            else:
+                                input_values[feature] = st.selectbox(
+                                    label,
+                                    choices,
+                                    key=f"input_{feature}"
+                                )
 
         st.divider()
 
+        st.markdown("### 🚀 Ready to Analyze?")
+
+        st.caption(
+            "The trained classification and regression models "
+            "will process the submitted student information."
+        )
+
         submitted = st.form_submit_button(
-            "🚀 Generate AI Risk Assessment",
+            "✨ Generate AI Risk Assessment",
             use_container_width=True
         )
 
@@ -944,25 +1090,28 @@ elif page == "Predict Risk":
                     input_df
                 )[0]
 
+            # =================================================
+            # PREDICTION RESULT
+            # =================================================
+
             st.divider()
 
-            st.markdown("## 📊 AI Prediction Results")
+            st.markdown("## 🧠 AI Assessment Result")
 
             color = get_risk_color(str(prediction))
 
-            # Risk result card
             st.markdown(
                 f"""
-                <div class="prediction-card"
-                     style="border-left:6px solid {color};">
-                    <div class="prediction-label">
+                <div class="pr-result"
+                     style="border-left: 6px solid {color};">
+                    <div class="pr-result-label">
                         AI PREDICTED ACADEMIC RISK
                     </div>
-                    <div class="prediction-value"
+                    <div class="pr-result-value"
                          style="color:{color};">
                         {prediction}
                     </div>
-                    <div class="prediction-subtitle">
+                    <div class="pr-result-meta">
                         Student: {student_name}
                         &nbsp; | &nbsp;
                         Student ID: {student_id}
@@ -991,21 +1140,21 @@ elif page == "Predict Risk":
                     probability_data["Probability"] * 100
                 )
 
-                # Probability cards
-                probability_columns = st.columns(
-                    len(probability_data)
-                )
-
                 risk_colors = {
                     "High Risk": "#EF4444",
                     "Medium Risk": "#F59E0B",
                     "Low Risk": "#10B981"
                 }
 
+                probability_columns = st.columns(
+                    len(probability_data)
+                )
+
                 for index, row in probability_data.iterrows():
 
                     category = str(row["Risk Category"])
                     probability = float(row["Probability"])
+
                     category_color = risk_colors.get(
                         category,
                         "#60A5FA"
@@ -1015,12 +1164,13 @@ elif page == "Predict Risk":
 
                         st.markdown(
                             f"""
-                            <div class="prediction-card">
-                                <div class="prediction-label">
+                            <div class="pr-result"
+                                 style="padding:18px; min-height:125px;">
+                                <div class="pr-result-label">
                                     {category.upper()}
                                 </div>
-                                <div class="prediction-value"
-                                     style="color:{category_color};">
+                                <div class="pr-result-value"
+                                     style="font-size:27px; color:{category_color};">
                                     {probability:.2f}%
                                 </div>
                             </div>
@@ -1032,8 +1182,7 @@ elif page == "Predict Risk":
                             max(0.0, min(1.0, probability / 100))
                         )
 
-                # Interactive chart
-                st.markdown("### 📈 Risk Category Comparison")
+                st.markdown("#### 📊 Risk Category Comparison")
 
                 fig = px.bar(
                     probability_data,
@@ -1054,8 +1203,9 @@ elif page == "Predict Risk":
                     ),
                     yaxis_title="Prediction Probability (%)",
                     xaxis_title="Risk Category",
-                    yaxis=dict(range=[0, 100]),
+                    yaxis=dict(range=[0, 110]),
                     showlegend=False,
+                    height=390,
                     margin=dict(l=20, r=20, t=35, b=20)
                 )
 
@@ -1109,14 +1259,14 @@ elif page == "Predict Risk":
 
                         st.markdown(
                             f"""
-                            <div class="prediction-card">
-                                <div class="prediction-label">
+                            <div class="pr-result">
+                                <div class="pr-result-label">
                                     ESTIMATED FINAL MARKS
                                 </div>
-                                <div class="prediction-value">
+                                <div class="pr-result-value">
                                     {predicted_marks:.2f}/100
                                 </div>
-                                <div class="prediction-subtitle">
+                                <div class="pr-result-meta">
                                     Regression model estimate
                                 </div>
                             </div>
@@ -1132,8 +1282,9 @@ elif page == "Predict Risk":
                             predicted_marks / 100
                         )
 
-                        st.caption(
-                            f"Estimated score: {predicted_marks:.2f}%"
+                        st.metric(
+                            "Estimated Score",
+                            f"{predicted_marks:.2f}%"
                         )
 
                 else:
@@ -1149,7 +1300,7 @@ elif page == "Predict Risk":
 
             st.divider()
 
-            st.markdown("### 📄 Prediction Report")
+            st.markdown("### 📄 Student Prediction Report")
 
             report_data = {
                 "Student Name": student_name,
@@ -1191,14 +1342,16 @@ elif page == "Predict Risk":
                 use_container_width=True
             )
 
-            st.info(
-                "This prediction is an educational demonstration, "
-                "not a definitive assessment of a student's future."
+            st.caption(
+                "Educational demonstration only. Predictions are "
+                "estimates and should not be treated as definitive "
+                "judgements about a student's future."
             )
 
         except Exception as error:
 
             st.error(f"Prediction failed: {error}")
+
 
 
 # -------------------------------------------------
