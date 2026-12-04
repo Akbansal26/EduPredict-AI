@@ -1,0 +1,75 @@
+{
+    "student_id": "STU0005",
+    "predicted_risk": "Medium Risk",
+    "prediction_probabilities": {
+        "High Risk": 0.3544286819498344,
+        "Low Risk": 0.003878273898140251,
+        "Medium Risk": 0.6416930441520252
+    },
+    "base_probability": 0.5953310276269604,
+    "explained_probability": 0.6417018391044683,
+    "actual_model_probability": 0.6416930441520252,
+    "additivity_error": 8.794952443103021e-06,
+    "top_contributing_features": [
+        {
+            "feature": "G2",
+            "feature_value": 10.0,
+            "shap_contribution": 0.0998941346424641,
+            "absolute_contribution": 0.0998941346424641
+        },
+        {
+            "feature": "internal_marks_synthetic",
+            "feature_value": 32.14,
+            "shap_contribution": -0.062189536225498616,
+            "absolute_contribution": 0.062189536225498616
+        },
+        {
+            "feature": "G1",
+            "feature_value": 6.0,
+            "shap_contribution": -0.051580064190278566,
+            "absolute_contribution": 0.051580064190278566
+        },
+        {
+            "feature": "assignment_score_synthetic",
+            "feature_value": 27.76,
+            "shap_contribution": -0.04431769498784604,
+            "absolute_contribution": 0.04431769498784604
+        },
+        {
+            "feature": "course_Portuguese",
+            "feature_value": 0.0,
+            "shap_contribution": -0.012591107021387984,
+            "absolute_contribution": 0.012591107021387984
+        },
+        {
+            "feature": "absences",
+            "feature_value": 4.0,
+            "shap_contribution": 0.012259639992471136,
+            "absolute_contribution": 0.012259639992471136
+        },
+        {
+            "feature": "attendance_pct_estimated",
+            "feature_value": 97.78,
+            "shap_contribution": 0.010267310780211574,
+            "absolute_contribution": 0.010267310780211574
+        },
+        {
+            "feature": "course_Mathematics",
+            "feature_value": 1.0,
+            "shap_contribution": -0.009991310914969631,
+            "absolute_contribution": 0.009991310914969631
+        },
+        {
+            "feature": "internet_no",
+            "feature_value": 1.0,
+            "shap_contribution": 0.008699501521869593,
+            "absolute_contribution": 0.008699501521869593
+        },
+        {
+            "feature": "sleep_hours_synthetic",
+            "feature_value": 5.4,
+            "shap_contribution": 0.008601929200447672,
+            "absolute_contribution": 0.008601929200447672
+        }
+    ]
+}

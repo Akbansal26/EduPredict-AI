@@ -1,0 +1,238 @@
+{
+    "Random Forest Model A": {
+        "metrics": {
+            "model": "Random Forest Model A",
+            "accuracy": 0.8660287081339713,
+            "precision_macro": 0.8487580456567114,
+            "recall_macro": 0.86490910882024,
+            "f1_macro": 0.8563672780940333
+        },
+        "confusion_matrix": [
+            [
+                39,
+                7,
+                0
+            ],
+            [
+                8,
+                106,
+                8
+            ],
+            [
+                0,
+                5,
+                36
+            ]
+        ],
+        "classification_report": {
+            "High Risk": {
+                "precision": 0.8297872340425532,
+                "recall": 0.8478260869565217,
+                "f1-score": 0.8387096774193549,
+                "support": 46.0
+            },
+            "Medium Risk": {
+                "precision": 0.8983050847457628,
+                "recall": 0.8688524590163934,
+                "f1-score": 0.8833333333333333,
+                "support": 122.0
+            },
+            "Low Risk": {
+                "precision": 0.8181818181818182,
+                "recall": 0.8780487804878049,
+                "f1-score": 0.8470588235294118,
+                "support": 41.0
+            },
+            "accuracy": 0.8660287081339713,
+            "macro avg": {
+                "precision": 0.8487580456567114,
+                "recall": 0.86490910882024,
+                "f1-score": 0.8563672780940333,
+                "support": 209.0
+            },
+            "weighted avg": {
+                "precision": 0.8675066394755744,
+                "recall": 0.8660287081339713,
+                "f1-score": 0.8663958066634586,
+                "support": 209.0
+            }
+        }
+    },
+    "Logistic Regression Model A": {
+        "metrics": {
+            "model": "Logistic Regression Model A",
+            "accuracy": 0.8564593301435407,
+            "precision_macro": 0.8333333333333334,
+            "recall_macro": 0.8729870370692302,
+            "f1_macro": 0.849810549006219
+        },
+        "confusion_matrix": [
+            [
+                42,
+                4,
+                0
+            ],
+            [
+                13,
+                101,
+                8
+            ],
+            [
+                0,
+                5,
+                36
+            ]
+        ],
+        "classification_report": {
+            "High Risk": {
+                "precision": 0.7636363636363637,
+                "recall": 0.9130434782608695,
+                "f1-score": 0.8316831683168316,
+                "support": 46.0
+            },
+            "Medium Risk": {
+                "precision": 0.9181818181818182,
+                "recall": 0.8278688524590164,
+                "f1-score": 0.8706896551724138,
+                "support": 122.0
+            },
+            "Low Risk": {
+                "precision": 0.8181818181818182,
+                "recall": 0.8780487804878049,
+                "f1-score": 0.8470588235294118,
+                "support": 41.0
+            },
+            "accuracy": 0.8564593301435407,
+            "macro avg": {
+                "precision": 0.8333333333333334,
+                "recall": 0.8729870370692302,
+                "f1-score": 0.849810549006219,
+                "support": 209.0
+            },
+            "weighted avg": {
+                "precision": 0.8645498042627229,
+                "recall": 0.8564593301435407,
+                "f1-score": 0.8574687820015053,
+                "support": 209.0
+            }
+        }
+    },
+    "Random Forest Model B": {
+        "metrics": {
+            "model": "Random Forest Model B",
+            "accuracy": 0.9090909090909091,
+            "precision_macro": 0.8994098846107302,
+            "recall_macro": 0.904809090856411,
+            "f1_macro": 0.9018978278237538
+        },
+        "confusion_matrix": [
+            [
+                40,
+                6,
+                0
+            ],
+            [
+                5,
+                112,
+                5
+            ],
+            [
+                0,
+                3,
+                38
+            ]
+        ],
+        "classification_report": {
+            "High Risk": {
+                "precision": 0.8888888888888888,
+                "recall": 0.8695652173913043,
+                "f1-score": 0.8791208791208791,
+                "support": 46.0
+            },
+            "Medium Risk": {
+                "precision": 0.9256198347107438,
+                "recall": 0.9180327868852459,
+                "f1-score": 0.9218106995884774,
+                "support": 122.0
+            },
+            "Low Risk": {
+                "precision": 0.8837209302325582,
+                "recall": 0.926829268292683,
+                "f1-score": 0.9047619047619048,
+                "support": 41.0
+            },
+            "accuracy": 0.9090909090909091,
+            "macro avg": {
+                "precision": 0.8994098846107302,
+                "recall": 0.904809090856411,
+                "f1-score": 0.9018978278237538,
+                "support": 209.0
+            },
+            "weighted avg": {
+                "precision": 0.9093161093929881,
+                "recall": 0.9090909090909091,
+                "f1-score": 0.909070353514798,
+                "support": 209.0
+            }
+        }
+    },
+    "Logistic Regression Model B": {
+        "metrics": {
+            "model": "Logistic Regression Model B",
+            "accuracy": 0.8660287081339713,
+            "precision_macro": 0.844794696187885,
+            "recall_macro": 0.8739373815691115,
+            "f1_macro": 0.8579251934916899
+        },
+        "confusion_matrix": [
+            [
+                41,
+                5,
+                0
+            ],
+            [
+                10,
+                104,
+                8
+            ],
+            [
+                0,
+                5,
+                36
+            ]
+        ],
+        "classification_report": {
+            "High Risk": {
+                "precision": 0.803921568627451,
+                "recall": 0.8913043478260869,
+                "f1-score": 0.845360824742268,
+                "support": 46.0
+            },
+            "Medium Risk": {
+                "precision": 0.9122807017543859,
+                "recall": 0.8524590163934426,
+                "f1-score": 0.8813559322033898,
+                "support": 122.0
+            },
+            "Low Risk": {
+                "precision": 0.8181818181818182,
+                "recall": 0.8780487804878049,
+                "f1-score": 0.8470588235294118,
+                "support": 41.0
+            },
+            "accuracy": 0.8660287081339713,
+            "macro avg": {
+                "precision": 0.844794696187885,
+                "recall": 0.8739373815691115,
+                "f1-score": 0.8579251934916899,
+                "support": 209.0
+            },
+            "weighted avg": {
+                "precision": 0.869971733571064,
+                "recall": 0.8660287081339713,
+                "f1-score": 0.8667054231180084,
+                "support": 209.0
+            }
+        }
+    }
+}

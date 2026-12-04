@@ -1,0 +1,9 @@
+﻿
+pandas>=3.0.6
+numpy>=2.5.0
+requests>=2.31.0
+scikit-learn>=1.9.1
+scipy>=1.16.0
+joblib>=1.4.0
+matplotlib
+shap==0.54.1

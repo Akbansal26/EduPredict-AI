@@ -1,0 +1,18 @@
+{
+    "project": "EduPredict AI",
+    "model": "Random Forest Model B",
+    "shap_version": "0.54.1",
+    "dataset_rows": 1044,
+    "background_samples": 100,
+    "explained_samples": 251,
+    "classes": [
+        "High Risk",
+        "Low Risk",
+        "Medium Risk"
+    ],
+    "feature_count": 61,
+    "method": "TreeExplainer",
+    "model_output": "probability",
+    "selected_student_id": "STU0005",
+    "additivity_error": 8.794952443103021e-06
+}
